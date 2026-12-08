@@ -1,0 +1,224 @@
+/* =========================================================
+   游境 · 游戏中的中国古风元素
+   古风卷轴 / 沉浸 / 可重复触发的滚动动效
+   ========================================================= */
+:root{
+  --paper:#e9dec8;
+  --paper-2:#dccaa8;
+  --ink:#2b2420;
+  --ink-2:#4a4036;
+  --silk:#8a6f4d;
+  --silk-2:#5c442a;
+  --gold:#b08d4f;
+  --cinnabar:#a63a2f;
+  --cinnabar-2:#8f2d22;
+  --line:rgba(90,66,38,.32);
+  --serif:"Songti SC","STSong","Noto Serif SC","SimSun",Georgia,serif;
+  --kai:"KaiTi","STKaiti","楷体","FangSong",serif;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--serif);color:var(--ink);line-height:1.9;font-size:16px;overflow-x:hidden;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #efe4ca 0%, transparent 55%),
+    linear-gradient(180deg,#e6d9bd 0%,#ecdfc4 18%,#eadcc1 50%,#e3d2b2 82%,#d7c199 100%);
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--cinnabar);color:#f5ecdc}
+
+/* ---------- 全局氛围：纸质 + 老化边 + 颗粒 ---------- */
+.grain{
+  position:fixed;inset:0;z-index:400;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");
+}
+.vignette{
+  position:fixed;inset:0;z-index:401;pointer-events:none;
+  background:
+    radial-gradient(120% 100% at 50% 30%, transparent 52%, rgba(88,62,34,.22) 84%, rgba(52,36,18,.42) 100%);
+  box-shadow:inset 0 0 200px 70px rgba(88,62,34,.30);
+}
+
+/* ---------- 光标：墨点 + 环 + 晕 ---------- */
+.cur-dot,.cur-ring,.cur-halo{position:fixed;top:0;left:0;pointer-events:none;border-radius:50%;z-index:500;will-change:transform}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--cinnabar-2);mix-blend-mode:multiply}
+.cur-ring{
+  width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid rgba(122,31,22,.4);
+  transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease);
+}
+.cur-ring::after{
+  content:"";position:absolute;inset:4px;border:1px dashed rgba(122,31,22,.22);border-radius:50%;opacity:0;transition:.4s var(--ease);
+}
+.cur-halo{
+  width:540px;height:540px;margin:-270px 0 0 -270px;mix-blend-mode:multiply;filter:blur(8px);
+  background:radial-gradient(circle,rgba(166,58,47,.11),rgba(166,58,47,0) 62%);
+}
+html.on-link .cur-ring{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(122,31,22,.07);border-color:rgba(122,31,22,.75)}
+html.on-link .cur-ring::after{opacity:1}
+
+/* ---------- 卷轴装裱 ---------- */
+.scroll{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 92px}
+.scroll::before,.scroll::after{
+  content:"";position:absolute;top:0;bottom:0;width:30px;
+  background:
+    repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0 2px,transparent 2px 7px),
+    linear-gradient(90deg,#6f5433,#9c7c4e 45%,#7c5f38 70%,#5b4126);
+  box-shadow:inset 0 0 46px rgba(38,24,10,.5);
+}
+.scroll::before{left:-10px;border-left:1px solid rgba(38,24,10,.55)}
+.scroll::after{right:-10px;border-right:1px solid rgba(38,24,10,.55)}
+.scroll__body{position:relative}
+
+/* 轴杆（天杆 / 地杆） */
+.rod{
+  position:relative;height:26px;margin:22px 0 0;border-radius:13px;
+  background:linear-gradient(#c9b183,#7a5c34 42%,#9c7c4e 55%,#5c442a);
+  box-shadow:0 4px 14px rgba(40,26,10,.35);
+}
+.rod::before,.rod::after{
+  content:"";position:absolute;top:-7px;width:46px;height:40px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,#e3cfa0,#8a6f4d 56%,#4f3a20 92%);
+  box-shadow:0 3px 8px rgba(40,26,10,.4);
+}
+.rod::before{left:-16px}
+.rod::after{right:-16px}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;padding:104px 0 120px;text-align:center}
+.hero__char{
+  position:absolute;left:50%;top:2%;transform:translateX(-50%);z-index:0;pointer-events:none;
+  font-family:var(--kai);font-size:min(50vw,470px);line-height:1;color:rgba(43,36,32,.09);
+}
+.hero__inner{position:relative;z-index:1}
+.hero__kicker{font-family:var(--kai);font-size:15px;letter-spacing:.55em;color:var(--cinnabar)}
+.hero__title{
+  font-family:var(--kai);font-weight:400;font-size:clamp(3.2rem,10vw,7.4rem);line-height:1.12;
+  letter-spacing:.05em;margin:30px 0 6px;
+}
+.hero__sub{font-size:13px;letter-spacing:.42em;color:var(--silk-2)}
+.hero__intro{max-width:36em;margin:52px auto 0;font-size:15.5px;line-height:2.15;color:var(--ink-2)}
+.hero__cue{
+  position:relative;z-index:1;margin:70px auto 0;display:inline-flex;flex-direction:column;align-items:center;gap:16px;
+  font-family:var(--kai);font-size:13px;letter-spacing:.5em;color:var(--silk-2);
+}
+.hero__cue i{display:block;width:1px;height:64px;background:linear-gradient(var(--silk),transparent);position:relative;overflow:hidden}
+.hero__cue i::after{content:"";position:absolute;inset:0;background:var(--cinnabar);animation:cueRun 2.6s var(--ease) infinite}
+@keyframes cueRun{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+/* 回纹分隔带 */
+.fret{height:20px;margin:10px auto;background:url(../assets/huiwen.svg) repeat-x center/auto 20px;opacity:.55}
+.fret--wide{max-width:1200px}
+
+/* ---------- 展区通用 ---------- */
+.block{position:relative;padding:130px 0}
+.sidemark{
+  position:absolute;left:-58px;top:132px;writing-mode:vertical-rl;pointer-events:none;
+  font-family:var(--kai);font-size:15px;letter-spacing:.65em;color:rgba(122,92,52,.5);
+}
+.shead{display:flex;align-items:flex-start;gap:22px;margin-bottom:54px}
+.shead .seal{flex:0 0 auto;margin-top:8px}
+.shead__kicker{font-size:11px;letter-spacing:.42em;color:var(--silk)}
+.shead__title{
+  font-family:var(--kai);font-weight:400;font-size:clamp(1.9rem,4vw,3.1rem);
+  line-height:1.5;letter-spacing:.02em;margin-top:14px;
+}
+.shead__title .dot{color:var(--cinnabar)}
+
+.seal{
+  display:inline-grid;place-items:center;width:48px;height:48px;background:var(--cinnabar);color:#f5ecdc;
+  font-family:var(--kai);font-size:25px;border-radius:5px;transform:rotate(-3deg);
+  box-shadow:0 4px 12px rgba(120,40,28,.35);
+}
+
+/* ---------- 滚动出场（可反复触发，上下皆可） ---------- */
+.has-js .rev{
+  opacity:0;
+  transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease);
+  transition-delay:var(--d,0s);
+  will-change:opacity,transform;
+}
+.has-js .rev[data-rev="up"]{transform:translateY(46px)}
+.has-js .rev[data-rev="down"]{transform:translateY(-46px)}
+.has-js .rev[data-rev="left"]{transform:translateX(-58px)}
+.has-js .rev[data-rev="right"]{transform:translateX(58px)}
+.has-js .rev[data-rev="zoom"]{transform:scale(.88)}
+.has-js .rev[data-rev="blur"]{filter:blur(14px)}
+.has-js .rev.is-in{opacity:1;transform:none;filter:none}
+
+/* ---------- 展品：主图 + 悬停浮现细节图 ---------- */
+.exhibit{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.exhibit--flip .exhibit__media{order:2}
+.exhibit__media{position:relative}
+.duo{position:relative}
+.duo__main{
+  display:block;width:100%;border:1px solid var(--line);
+  box-shadow:0 24px 70px rgba(40,26,10,.30);
+  transition:transform .75s var(--ease),filter .75s var(--ease),box-shadow .75s var(--ease);
+}
+.duo__peek{
+  position:absolute;z-index:3;top:6%;left:58%;width:47%;
+  border:6px solid #f2e8d4;box-shadow:0 28px 70px rgba(40,26,10,.42);
+  opacity:0;transform:translate(24px,18px) rotate(2deg) scale(.9);
+  transition:opacity .6s var(--ease),transform .6s var(--ease);
+  pointer-events:none;
+}
+.duo:hover .duo__main{transform:translateX(-3%) scale(1.02);filter:brightness(1.05) saturate(1.05);box-shadow:0 34px 90px rgba(40,26,10,.42)}
+.duo:hover .duo__peek{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+.duo__tag{
+  position:absolute;left:14px;bottom:14px;z-index:2;padding:7px 14px;background:rgba(240,232,213,.92);
+  font-family:var(--kai);font-size:13px;letter-spacing:.18em;color:var(--ink);
+  box-shadow:0 2px 8px rgba(40,26,10,.2);
+}
+
+.exhibit__body .exhibit__en{font-size:11px;letter-spacing:.4em;color:var(--silk);text-transform:uppercase}
+.exhibit__body h3{font-family:var(--kai);font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);margin:16px 0 0}
+.exhibit__body p{color:var(--ink-2);line-height:2.15;font-size:15.5px;margin-top:22px;max-width:34em}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;list-style:none}
+.tags li{
+  font-family:var(--kai);font-size:14px;letter-spacing:.12em;color:var(--ink-2);
+  border:1px solid var(--line);padding:7px 16px;border-radius:3px;background:rgba(255,255,255,.18);
+}
+
+/* ---------- 尾厅 ---------- */
+.epilogue{text-align:center;padding:150px 0 90px}
+.epilogue .seal{margin:0 auto 30px}
+.epilogue h2{font-family:var(--kai);font-weight:400;font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:.06em}
+.epilogue p{color:var(--ink-2);margin-top:26px;font-size:15px;letter-spacing:.18em}
+.to-top{
+  display:inline-flex;align-items:center;gap:12px;margin-top:56px;padding:14px 28px;
+  font-family:var(--kai);font-size:13px;letter-spacing:.34em;color:var(--silk-2);
+  border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.15);transition:.4s var(--ease);
+}
+.to-top:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+
+.footer-note{text-align:center;padding:20px 0 40px;font-size:11px;letter-spacing:.3em;color:rgba(90,66,38,.55)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1000px){
+  .scroll{padding:0 30px}
+  .sidemark{display:none}
+  .exhibit{grid-template-columns:1fr;gap:40px}
+  .exhibit--flip .exhibit__media{order:0}
+}
+@media (max-width:640px){
+  .scroll{padding:0 22px}
+  .scroll::before,.scroll::after{width:12px}
+  .hero{padding:70px 0 90px}
+  .block{padding:88px 0}
+  .duo__peek{left:auto;right:4%;top:auto;bottom:6%;width:38%;opacity:.88;transform:none}
+}
+@media (hover:none){
+  .cur-dot,.cur-ring,.cur-halo{display:none}
+  .duo__peek{opacity:.85;transform:none}
+}
+
+/* ---------- 减少动效 ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .has-js .rev{opacity:1;transform:none;filter:none}
+}
