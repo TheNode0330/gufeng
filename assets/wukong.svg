@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+  <defs>
+    <filter id="b1"><feGaussianBlur stdDeviation="40"/></filter>
+    <filter id="b2"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <circle cx="985" cy="140" r="90" fill="#f3e9d3" opacity="0.25" filter="url(#b2)"/>
+  <circle cx="985" cy="140" r="64" fill="#f3e9d3" opacity="0.9"/>
+
+  <ellipse cx="340" cy="470" rx="440" ry="300" fill="#3a322a" opacity="0.08" filter="url(#b1)"/>
+  <ellipse cx="820" cy="620" rx="360" ry="240" fill="#3a322a" opacity="0.10" filter="url(#b1)"/>
+
+  <path d="M0 640 L150 460 L270 610 L430 410 L560 610 L710 430 L880 610 L1030 470 L1200 600 L1200 900 L0 900 Z" fill="#2b2420" opacity="0.16"/>
+  <path d="M0 730 L210 560 L360 700 L520 530 L690 700 L850 550 L1040 710 L1200 620 L1200 900 L0 900 Z" fill="#2b2420" opacity="0.30"/>
+
+  <line x1="250" y1="760" x2="860" y2="220" stroke="#26201b" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="250" cy="760" r="17" fill="#b08d4f" stroke="#6d5130" stroke-width="2"/>
+  <circle cx="860" cy="220" r="17" fill="#b08d4f" stroke="#6d5130" stroke-width="2"/>
+
+  <circle cx="720" cy="330" r="44" fill="none" stroke="#b08d4f" stroke-width="7"/>
+  <circle cx="720" cy="330" r="44" fill="none" stroke="#8f6c33" stroke-width="2"/>
+
+  <path d="M300 720 C 170 750 220 840 150 900" stroke="#a63a2f" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M360 700 C 250 780 300 850 250 920" stroke="#8f2d22" stroke-width="12" fill="none" stroke-linecap="round"/>
+
+  <path d="M180 860 q-40 -46 6 -66 q22 -30 66 -22 q28 -34 80 -18 q30 -30 74 -8 q30 8 24 44 q-8 24 14 40 q-48 40 -148 34 q-74 6 -116 -4 z" fill="#3a322a" opacity="0.5"/>
+
+  <text x="120" y="770" font-family="KaiTi,STKaiti,serif" font-size="52" fill="#2b2420">悟空</text>
+  <g transform="translate(270,690)">
+    <rect width="54" height="54" rx="4" fill="#a63a2f"/>
+    <text x="27" y="39" font-family="KaiTi,STKaiti,serif" font-size="34" fill="#f5ecdc" text-anchor="middle">猴</text>
+  </g>
+</svg>
